@@ -48,8 +48,8 @@ window.JAYN_CONFIG = {
      Formato recomendado: WebP/AVIF, hero 1920x1080 (+ versión móvil si quieres). */
   images: {
     hero: "",              // ej. "assets/images/hero.webp"
-    about: "",             // ej. "assets/images/about.webp"  (retrato 4:5)
-    aboutAlt: ""
+    about: "assets/images/about.webp",             // ej. "assets/images/about.webp"  (retrato 4:5)
+    aboutAlt: "Juanje Cuartero, JAYN SOUND"
   },
 
   /* ---------- SESIONES (SoundCloud) ----------
@@ -106,8 +106,8 @@ window.JAYN_CONFIG = {
   presskit: {
     pdf: "",               // ej. "assets/presskit/jayn-sound-presskit.pdf"
     resources: {
-      logo: "",            // ej. "assets/presskit/jayn-sound-logos.zip"
-      photos: "",          // ej. "assets/presskit/jayn-sound-fotos.zip"
+      logo: "assets/presskit/jayn-sound-logos.zip",            // ej. "assets/presskit/jayn-sound-logos.zip"
+      photos: "assets/presskit/jayn-sound-fotos.zip",          // ej. "assets/presskit/jayn-sound-fotos.zip"
       booking: ""          // ej. "assets/presskit/jayn-sound-booking.pdf"
     }
   }
