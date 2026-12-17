@@ -216,44 +216,23 @@
   }
 
   /* ---------------------------------------------------------------- 6. GALERÍA */
-  var SLOTS = [
-    { kind: "Foto · cabina",        hint: "Horizontal 16:10",  w: 1600, h: 1000 },
-    { kind: "Vídeo vertical",       hint: "Vertical 9:16",     w: 1080, h: 1920 },
-    { kind: "Foto · detalle",       hint: "Cuadrado / 4:5",    w: 1200, h: 1500 },
-    { kind: "Foto · público",       hint: "Horizontal",        w: 1600, h: 1000 },
-    { kind: "Preparación",          hint: "Vertical 4:5",      w: 1200, h: 1500 },
-    { kind: "Evento · actuación",   hint: "Horizontal ancho",  w: 2000, h: 1100 }
-  ];
   var galleryBox = $("#gallery");
   galleryBox.textContent = "";
-  var byslot = {};
-  (CFG.gallery || []).forEach(function (g) { if (g && g.slot && safeUrl(g.src)) byslot[g.slot] = g; });
-
-  SLOTS.forEach(function (slot, i) {
-    var n = i + 1, item = byslot[n];
-    var tile = el("figure", { class: "tile tile--" + n + " reveal" });
+  (CFG.gallery || []).filter(function (g) { return g && safeUrl(g.src); }).forEach(function (item, i) {
+    var tile = el("figure", { class: "tile tile--" + (i + 1) + " reveal" });
     if (item && item.type === "video") {
-      var v = el("video", { controls: "", playsinline: "", preload: "none", "aria-label": item.alt || slot.kind });
+      var v = el("video", { controls: "", playsinline: "", preload: "none", "aria-label": item.alt || "Vídeo" });
       if (safeUrl(item.poster)) v.setAttribute("poster", safeUrl(item.poster));
       v.appendChild(el("source", { src: safeUrl(item.src) }));
       tile.appendChild(v); tile.classList.add("has-media");
-    } else if (item) {
-      tile.appendChild(el("img", { src: safeUrl(item.src), alt: item.alt || "", loading: "lazy", decoding: "async",
-        width: String(item.width || slot.w), height: String(item.height || slot.h) }));
-      tile.classList.add("has-media");
     } else {
-      tile.appendChild(el("div", { class: "tile-art", "aria-hidden": "true" }));
-      tile.appendChild(el("span", { class: "tag", text: "Placeholder" }));
-      tile.appendChild(el("figcaption", { class: "tile-label" }, [
-        el("span", { text: slot.kind }), el("small", { text: slot.hint })
-      ]));
+      tile.appendChild(el("img", { src: safeUrl(item.src), alt: item.alt || "", loading: "lazy", decoding: "async" }));
+      tile.classList.add("has-media");
     }
     tile.style.setProperty("--d", (i % 2) * 0.1 + "s");
     galleryBox.appendChild(tile);
     window.__jaynObserve(tile);
   });
-  // Si ya hay material real, la nota de placeholders no hace falta
-  if ((CFG.gallery || []).length >= SLOTS.length) { var gn = $(".gallery-note"); if (gn) gn.hidden = true; }
 
   /* ---------------------------------------------------------------- 7. PRESSKIT */
   var pk = CFG.presskit || {};

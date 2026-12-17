@@ -55,6 +55,7 @@
 .pk figcaption{margin-top:.5rem;font-size:.9rem;opacity:.75}
 .pk-wide{width:100%;border-radius:8px} .pk-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 @media(min-width:800px){.pk-hero{grid-template-columns:1.2fr .8fr} .pk-videos{grid-template-columns:repeat(4,1fr)}}
+.pk-hero img,.pk-wide{height:auto}
 </style>
 </head>
 <body>
@@ -80,7 +81,7 @@
 <figure><video controls playsinline preload="none" poster="assets/presskit/cabina.jpg" aria-label="En cabina"><source src="assets/presskit/cabina.mp4" type="video/mp4"></video><figcaption>En cabina</figcaption></figure>
 </div></section>
 <section><h2>Desde la cabina</h2><img class="pk-wide" src="assets/presskit/jayn-cabina.jpg" width="1152" height="720" loading="lazy" alt="Público visto desde la cabina en Villanueva de la Jara"></section>
-<section><h2>Contratación</h2><p>Salas, fiestas privadas, bodas, eventos corporativos, fiestas locales y festivales.</p><p><a class="btn btn--primary" href="index.html#booking">Pedir fecha</a></p></section>
+<section><h2>Contratación</h2><p><a class="btn btn--primary" href="index.html#booking">Pedir fecha</a></p></section>
 </main>
 <script>document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})})</script>
 </body>

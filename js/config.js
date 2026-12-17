@@ -48,7 +48,7 @@ window.JAYN_CONFIG = {
      Formato recomendado: WebP/AVIF, hero 1920x1080 (+ versión móvil si quieres). */
   images: {
     hero: "",              // ej. "assets/images/hero.webp"
-    about: "assets/images/about.webp",             // ej. "assets/images/about.webp"  (retrato 4:5)
+    about: "",  // la foto va fija en index.html  // ej. "assets/images/about.webp"  (retrato 4:5)
     aboutAlt: "Juanje Cuartero, JAYN SOUND"
   },
 
@@ -98,7 +98,13 @@ window.JAYN_CONFIG = {
        1 = horizontal grande (cabina)   2 = vertical (vídeo vertical)
        3 = cuadrado (detalle)           4 = horizontal (público/evento)
        5 = vertical (preparación)       6 = horizontal ancho (actuación)  */
-  gallery: [],
+  gallery: [
+    { type: "image", src: "assets/presskit/jayn-cabina.jpg", alt: "JAYN SOUND pinchando ante el público" },
+    { type: "video", src: "assets/presskit/villanueva.mp4", poster: "assets/presskit/villanueva.jpg", alt: "Villanueva de la Jara" },
+    { type: "video", src: "assets/presskit/cabina.mp4", poster: "assets/presskit/cabina.jpg", alt: "En cabina" },
+    { type: "video", src: "assets/presskit/sala.mp4", poster: "assets/presskit/sala.jpg", alt: "Sesión en sala" },
+    { type: "video", src: "assets/presskit/calle.mp4", poster: "assets/presskit/calle.jpg", alt: "Sesión en la calle" }
+  ],
 
   /* ---------- PRESSKIT ----------
      Cuando exista el PDF: cópialo a /assets/presskit/ y pon la ruta en `pdf`.
